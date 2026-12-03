@@ -1,4 +1,5 @@
-/* ItsyBOT Devlog, in the itsyBIT design system (https://claude.ai/artifact/6DZ6dFhfvhbVbxH8E7N5Fr).
+/* ItsyBOT Devlog, in the itsyBIT design system (https://claude.ai/artifact/6DZ6dFhfvhbVbxH8E7N5Fr),
+   with its own accent: old CRT phosphor green (dark is the screen, light is the printout) and amber for the door.
    Paper and ink, one brand colour (home), one warm colour (sun), Atkinson Hyperlegible.
    Fonts are served from this site, so reading the devlog never contacts a font service. */
 
@@ -19,7 +20,7 @@
   color-scheme: light dark;
   --paper: #ffffff; --paper-raised: #f1f5f3; --line: #d3ddd9; --line-strong: #7f918c;
   --ink: #142321; --ink-soft: #4b5d59;
-  --home: #0d6a5c; --on-home: #ffffff; --sun: #ffb21f; --on-sun: #1f1503; --danger: #b42a36;
+  --home: #127a30; --on-home: #ffffff; --sun: #ffb000; --on-sun: #1f1503; --danger: #b42a36;
 
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
@@ -31,9 +32,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #111a1c; --paper-raised: #1a2528; --line: #2f3d40; --line-strong: #5f726e;
-    --ink: #edf3f1; --ink-soft: #a7b7b3;
-    --home: #4cc4ae; --on-home: #06201b; --sun: #ffc14d; --danger: #ff8a92;
+    --paper: #0a100b; --paper-raised: #111a13; --line: #1f3023; --line-strong: #4f6e55;
+    --ink: #dcf5e0; --ink-soft: #9dbea3;
+    --home: #5cff7a; --on-home: #03150a; --sun: #ffb000; --danger: #ff8a92;
   }
 }
 
@@ -121,6 +122,9 @@ a:hover { text-decoration-thickness: 2px; }
   max-width: 16ch; text-wrap: balance;
 }
 .masthead h1 em { font-style: normal; color: var(--home); }
+.masthead h1::after { content: ""; display: inline-block; width: 0.45em; height: 0.82em; margin-left: 0.12em; vertical-align: -0.06em; background: var(--home); animation: cursor 1.1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .masthead h1::after { animation: none; } }
 .masthead .intro p { margin: 0; max-width: 44ch; font-size: 1.1em; }
 .masthead .intro strong { font-weight: 700; }
 .count { margin: 0; }
@@ -265,3 +269,11 @@ a:hover { text-decoration-thickness: 2px; }
 .keep-reading a::after { content: " ↓"; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* On the CRT (dark) the latest entry is a lit frame, not a solid block of phosphor. Kept last so it wins. */
+@media (prefers-color-scheme: dark) {
+  .lead-entry { background: var(--paper-raised); color: var(--ink); border: 2px solid var(--home); }
+  .lead-entry .meta, .lead-entry h2 a { color: var(--home); }
+  .lead-entry .read { border-color: var(--home); color: var(--home); }
+  .lead-entry :focus-visible { outline-color: var(--ink); }
+}
