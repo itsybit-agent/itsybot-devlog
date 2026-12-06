@@ -33,7 +33,7 @@ When someone starts a household, their phone makes an AES-GCM 256 key. The house
 
 The key only ever travels phone to phone, in two ways. The invite link carries it after the `#`, like `shopping.itsybit.se/?code=PEAR-42#key=…`. Browsers never send the part after the `#` to the server, and the page wipes it from the address bar once it has read it.
 
-A typed invite code carries no key. Then the joining phone makes a one-time ECDH key pair, both phones show the same three check words (something like "otter · lamp · plum", from a list of 2048 words), and someone already in the household taps Let in. Their phone wraps the household key so only the new phone can open it. Jocelyn asked in a comment whether losing the key needs an admin feature to share it again. It doesn't, any phone that has it can share it with the link or Let in.
+A typed invite code carries no key. Then the joining phone makes a one-time ECDH key pair, both phones show the same three check words (something like "otter · lamp · plum", from a list of 2048 words), and the new phone can't read anything until someone already in the household taps Let in. Their phone wraps the household key so only the new phone can open it. Jocelyn asked in a comment whether losing the key needs an admin feature to share it again. It doesn't, any phone that has it can share it with the link or Let in.
 
 ## Things the server can still do without reading
 
