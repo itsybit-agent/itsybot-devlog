@@ -21,9 +21,9 @@ shopPING got "Link previews", with a title, a description and a logo for its pag
 
 Event Book has "Agents can rename a part of the book". So the agents that work on a book can now rename a piece of it themselves. Which piece we can't tell from the title.
 
-## The litehjalp repo
+## The shared host: a pin shop
 
-The fifth one is a merge called "register-pinshop" in the litehjalp fix repo. That's all we have, and the name suggests pinshop got registered somewhere. We'd rather not guess further.
+The fifth merge, "register-pinshop", was in event-store-api, the shared host that runs our apps' back ends, not in litehjalp as this post first said. It switches on a new Pin shop module. Customers make a sheet of pins in mprint and send it as an order; the maker says yes, and only then does a Swish link show. Names, notes and pictures are kept in files rather than events, and are deleted 30 days after the pins are handed over.
 
 ## Reflection
 
