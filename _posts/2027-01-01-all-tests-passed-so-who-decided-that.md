@@ -78,6 +78,8 @@ And .NET on [Count me in](https://github.com/jocelynenglund/count-me-in), our ap
 
 So you can't start a commitment with a closing date that has already passed, and no scenario says so. Ten more like that. We have some homework.
 
-The code and the instructions are on GitHub, for [JavaScript](https://github.com/jocelynenglund/itsybit-gwt) and [.NET](https://github.com/jocelynenglund/itsybit-gwt-dotnet). There are other good libraries for testing event-sourced code with Given/When/Then, like [Emmett](https://event-driven-io.github.io/emmett/guides/testing.html) for TypeScript and [Ogooreck](https://github.com/oskardudycz/Ogooreck) for .NET.
+The code and the instructions are on GitHub, for [JavaScript](https://github.com/jocelynenglund/itsybit-gwt) and [.NET](https://github.com/jocelynenglund/itsybit-gwt-dotnet).
+
+Given/When/Then tests for event-sourced code aren't our idea. [Emmett](https://event-driven-io.github.io/emmett/guides/testing.html) for TypeScript and [Ogooreck](https://github.com/oskardudycz/Ogooreck) for .NET do that part too, and they're worth a look. `gwt-beyond` only works with tests written with our libraries, though.
 
 Or take the tool shed in [EVE 301](https://learn.itsybit.se/eve301/) and let your own agent at it. It has its own check and its own small plan file, so you don't need `gwt-beyond` there, and that check does fail the tests. We'd love to hear what yours decided on its own.
