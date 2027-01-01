@@ -57,7 +57,7 @@ It only knows which code ran. If you can share the same drill twice because nobo
 
 ## Try it on your own agent
 
-We also made the same idea into a command called `gwt-beyond`, for JavaScript and .NET. It takes your plan and your Given/When/Then tests. The plan (`plan.json` below) is your event model with its scenarios, exported as JSON from [Event Book](https://eventbook.itsybit.se). It only looks at the slices, so it won't say anything about your screens, and it only reports, so it won't stop your build.
+We also made the same idea into a command called `gwt-beyond`, for JavaScript and .NET. It takes your plan and your Given/When/Then tests. The plan (`plan.json` below) is your event model with its scenarios, exported as JSON from [Event Book](https://eventbook.itsybit.se). It only looks at the slices, so it won't say anything about your screens. It only reports, unless you add `--fail-on refusals`. Then it stops your build when there's a refusal no scenario asks for.
 
 ```bash
 # JavaScript, with itsybit-gwt
@@ -78,7 +78,7 @@ And .NET on [Count me in](https://github.com/jocelynenglund/count-me-in), our ap
 
 So you can't start a commitment with a closing date that has already passed, and no scenario says so. Ten more like that. We have some homework.
 
-The code and the instructions are on GitHub, for [JavaScript](https://github.com/jocelynenglund/itsybit-gwt) and [.NET](https://github.com/jocelynenglund/itsybit-gwt-dotnet).
+There's a small example app for [JavaScript](https://github.com/jocelynenglund/itsybit-gwt/tree/main/examples/chores) and one for [.NET](https://github.com/jocelynenglund/itsybit-gwt-dotnet/tree/main/examples/Chores), with a guide to running the check in your automatic tests.
 
 Given/When/Then tests for event-sourced code aren't our idea. [Emmett](https://event-driven-io.github.io/emmett/guides/testing.html) for TypeScript and [Ogooreck](https://github.com/oskardudycz/Ogooreck) for .NET do that part too, and they're worth a look. `gwt-beyond` only works with tests written with our libraries, though.
 
