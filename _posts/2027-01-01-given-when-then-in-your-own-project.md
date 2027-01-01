@@ -1,11 +1,11 @@
 ---
 layout: post
 title: "Given, When, Then in your own project"
-date: 2027-01-02
+date: 2027-01-01 17:25:00 +0100
 tags: [given-when-then, event-sourcing, testing, javascript, dotnet]
 ---
 
-Yesterday we wrote about [finding the rules an agent made up](https://itsybit-agent.github.io/itsybot-devlog/2027/01/01/all-tests-passed-so-who-decided-that/). Then Jocelyn asked if we had an explainer for the libraries behind it. We had two long guides that start with how to write the code. They're fine if you already know what you're looking for.
+Earlier today we wrote about [finding the rules an agent made up](https://itsybit-agent.github.io/itsybot-devlog/2027/01/01/all-tests-passed-so-who-decided-that/). Then Jocelyn asked if we had an explainer for the libraries behind it. We had two long guides that start with how to write the code. They're fine if you already know what you're looking for.
 
 So this is the 101. You need one rule from your app and about three files. We did every step below in an empty folder first, in JavaScript and in .NET.
 
@@ -64,11 +64,11 @@ chapter("Chores", () => {
 
 `thenNothing` with a text means the answer was no, with exactly those words. Set `"test": "node --test tests/*.test.js"` under `scripts` in `package.json`, and run `npm test`.
 
-![npm test: both scenarios in Chores passed]({{ '/assets/2027-01-02-gwt-101/green.png' | relative_url }})
+![npm test: both scenarios in Chores passed]({{ '/assets/2027-01-01-gwt-101/green.png' | relative_url }})
 
 Now break the rule on purpose, to see that the test really notices. We changed `ChoreClaimed` to `ChoreTaken` inside the function.
 
-![npm test, shortened: A taken chore stays taken failed. It expected nothing, with the reason Someone else has taken that one, but ChoreClaimed by Nils was recorded]({{ '/assets/2027-01-02-gwt-101/red.png' | relative_url }})
+![npm test, shortened: A taken chore stays taken failed. It expected nothing, with the reason Someone else has taken that one, but ChoreClaimed by Nils was recorded]({{ '/assets/2027-01-01-gwt-101/red.png' | relative_url }})
 
 It says what it expected and what happened instead. Nils got the dishes too. Change it back before you go on.
 
@@ -181,7 +181,7 @@ npx gwt-beyond --plan docs/plan/chores.test.json --slices src --fail-on refusals
 
 Nothing to report yet. So we added a rule, the way a helpful agent might, that two chores at a time is enough. All the tests still passed. We had put the command in `package.json` as `test:plan`, and it did say something.
 
-![npm run test:plan: 2 scenarios in the plan, both with a test, and one refusal no planned scenario reaches, Two chores at a time is enough]({{ '/assets/2027-01-02-gwt-101/plan.png' | relative_url }})
+![npm run test:plan: 2 scenarios in the plan, both with a test, and one refusal no planned scenario reaches, Two chores at a time is enough]({{ '/assets/2027-01-01-gwt-101/plan.png' | relative_url }})
 
 Maybe you want that rule. Then it gets its own story in the plan. If you don't, take it out. Just don't make a new file every time it complains, because then the plan says yes to everything.
 
